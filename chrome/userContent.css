@@ -1,0 +1,12 @@
+/*
+ * Editorial Linux — message-content stylesheet.
+ * Keep message HTML readable and respect the sender's intended layout.
+ * Only set a neutral fallback for plain-text / unstyled content.
+ */
+@-moz-document url-prefix("imap-message://"),
+               url-prefix("mailbox://"),
+               url-prefix("news://") {
+  body {
+    font-family: "Inter", "Cantarell", "Noto Sans", system-ui, sans-serif;
+  }
+}

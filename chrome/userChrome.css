@@ -1,0 +1,344 @@
+/*
+ * Editorial Linux — conservative, cross-section Thunderbird userChrome theme
+ * Inspired by the visual language of paulbezko/thunderbird-editorial.
+ * Original project: MIT licensed. This is an independent compatibility-oriented
+ * stylesheet, not an official port. Designed to preserve Thunderbird controls,
+ * account trees, navigation, and feature availability.
+ *
+ * Install: copy this "chrome" folder into the active Thunderbird profile.
+ * Enable toolkit.legacyUserProfileCustomizations.stylesheets = true.
+ */
+
+/* ---------- Design tokens ---------- */
+:root {
+  color-scheme: light dark;
+  --ed-bg: #ffffff !important;
+  --ed-surface: #ffffff !important;
+  --ed-surface-2: #f7f6f3 !important;
+  --ed-hover: #f3f1ed !important;
+  --ed-selected: #ebe8e2 !important;
+  --ed-ink: #171614 !important;
+  --ed-text: #393733 !important;
+  --ed-muted: #77736c !important;
+  --ed-line: #e5e2dc !important;
+  --ed-accent: #e85b24 !important;
+  --ed-radius: 7px !important;
+
+  --toolbar-bgcolor: var(--ed-bg) !important;
+  --toolbar-color: var(--ed-text) !important;
+  --sidebar-background-color: var(--ed-bg) !important;
+  --sidebar-text-color: var(--ed-text) !important;
+  --sidebar-border-color: var(--ed-line) !important;
+  --layout-background-0: var(--ed-bg) !important;
+  --layout-background-1: var(--ed-surface) !important;
+  --layout-background-2: var(--ed-surface-2) !important;
+  --layout-color-0: var(--ed-ink) !important;
+  --layout-color-1: var(--ed-text) !important;
+  --layout-border-0: var(--ed-line) !important;
+  --spaces-bg-color: var(--ed-bg) !important;
+  --tree-view-bg: var(--ed-bg) !important;
+  --button-border-radius: var(--ed-radius) !important;
+  --input-text-border-radius: 6px !important;
+  --arrowpanel-border-radius: 8px !important;
+  --panel-border-radius: 8px !important;
+
+  font-family: "Inter", "Cantarell", "Noto Sans", system-ui, sans-serif !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ed-bg: #171716 !important;
+    --ed-surface: #1d1d1b !important;
+    --ed-surface-2: #242320 !important;
+    --ed-hover: #2a2926 !important;
+    --ed-selected: #34312c !important;
+    --ed-ink: #f2f0eb !important;
+    --ed-text: #d8d4cc !important;
+    --ed-muted: #a29c91 !important;
+    --ed-line: #393732 !important;
+    --ed-accent: #ff7845 !important;
+  }
+}
+
+/* ---------- Shared application surfaces ---------- */
+#navigation-toolbox,
+#titlebar,
+#tabs-toolbar,
+#mail-toolbox,
+#header-view-toolbox,
+#messagepanebox,
+#messagePane,
+#threadPane,
+#threadTree,
+#folderPane,
+#folderPaneHeaderBar,
+#calendar-toolbar,
+#calendarContent,
+#task-view,
+#addressbookWindow,
+#booksPane,
+#cardsPane,
+#detailsPane,
+#accountCentral,
+#preferences,
+#preferencesContainer,
+unified-toolbar,
+#unifiedToolbarContainer {
+  color: var(--ed-text) !important;
+  background-color: var(--ed-bg) !important;
+}
+
+#tabs-toolbar,
+unified-toolbar,
+#folderPane,
+#threadPane,
+#messagepanebox,
+#booksPane,
+#cardsPane,
+#detailsPane,
+#calendarContent {
+  border-color: var(--ed-line) !important;
+}
+
+/* Keep all native controls and navigation visible. Do not hide settings,
+   account rows, folders, calendar controls, address book controls, or tabs. */
+#settingsButton,
+#collapseButton,
+#status-bar,
+#folderTree,
+#folderTree li,
+#folderTree ul,
+#folderTree li[data-server-type],
+#folderTree li[data-server-type] > .container {
+  visibility: visible !important;
+}
+
+/* ---------- Tabs and toolbars ---------- */
+#tabs-toolbar {
+  box-shadow: none !important;
+  border-bottom: 1px solid var(--ed-line) !important;
+}
+.tabmail-tab .tab-background {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.tabmail-tab .tab-label {
+  color: var(--ed-muted) !important;
+}
+.tabmail-tab[selected] .tab-label {
+  color: var(--ed-ink) !important;
+  font-weight: 650 !important;
+}
+.tabmail-tab .tab-background[selected] {
+  box-shadow: inset 0 -2px 0 var(--ed-ink) !important;
+}
+toolbar,
+.toolbar,
+unified-toolbar {
+  background-color: var(--ed-bg) !important;
+  color: var(--ed-text) !important;
+}
+toolbarbutton,
+button,
+.button {
+  border-radius: var(--ed-radius) !important;
+}
+toolbarbutton:hover,
+button:hover,
+.button:hover {
+  background-color: var(--ed-hover) !important;
+}
+
+/* ---------- Folder/account pane: intentionally non-destructive ---------- */
+#folderPane {
+  border-inline-end: 1px solid var(--ed-line) !important;
+}
+#folderPaneWriteMessage,
+#folderPaneWriteMessage:hover {
+  background: var(--ed-ink) !important;
+  color: var(--ed-bg) !important;
+  border: 0 !important;
+  border-radius: var(--ed-radius) !important;
+  font-weight: 650 !important;
+}
+#folderTree li > .container {
+  border-radius: 5px !important;
+  color: var(--ed-text) !important;
+}
+#folderTree li > .container:hover {
+  background: var(--ed-hover) !important;
+}
+#folderTree li.selected > .container,
+#folderTree:focus-within li.selected > .container {
+  background: var(--ed-selected) !important;
+  color: var(--ed-ink) !important;
+}
+#folderTree li[data-server-type] > .container > .name {
+  color: var(--ed-ink) !important;
+  font-weight: 650 !important;
+}
+.folder-count-badge {
+  border-radius: 10px !important;
+}
+
+/* ---------- Message list ---------- */
+.list-header-bar {
+  background: var(--ed-bg) !important;
+  border-bottom: 1px solid var(--ed-line) !important;
+}
+.list-header-title {
+  color: var(--ed-ink) !important;
+  font-weight: 650 !important;
+  letter-spacing: -0.025em !important;
+}
+#threadTree .card-container,
+#threadTree tr,
+#threadTree .card-layout {
+  background-color: var(--ed-bg) !important;
+  border-color: var(--ed-line) !important;
+  box-shadow: none !important;
+}
+#threadTree .card-layout:hover .card-container,
+#threadTree tr:hover {
+  background-color: var(--ed-hover) !important;
+}
+#threadTree .card-layout.selected .card-container,
+#threadTree tr.selected {
+  background-color: var(--ed-selected) !important;
+}
+#threadTree [data-properties~="unread"] .sender {
+  color: var(--ed-ink) !important;
+  font-weight: 700 !important;
+}
+#threadTree .subject,
+#threadTree .date {
+  color: var(--ed-muted) !important;
+}
+
+/* ---------- Reading pane and message header ---------- */
+#messageHeader,
+#messageHeader .header-row,
+#expandedHeaderView,
+#messagepanebox {
+  background-color: var(--ed-bg) !important;
+  color: var(--ed-text) !important;
+}
+#messageHeader,
+#expandedHeaderView {
+  border-color: var(--ed-line) !important;
+}
+#messagepane {
+  background: var(--ed-bg) !important;
+}
+
+/* ---------- Compose window ---------- */
+#msgcomposeWindow,
+#compose-toolbox,
+#headers-box,
+#addressingWidget,
+#attachmentBucket {
+  background-color: var(--ed-bg) !important;
+  color: var(--ed-text) !important;
+}
+#subject,
+#toAddrInput,
+#ccAddrInput,
+#bccAddrInput,
+#replyAddrInput,
+#msgIdentity {
+  border-color: var(--ed-line) !important;
+}
+
+/* ---------- Settings / Account Settings ---------- */
+#preferences,
+#preferencesContainer,
+#accountManager,
+#accounttree,
+#accountManager tree,
+#accountManager .contentPane {
+  background-color: var(--ed-bg) !important;
+  color: var(--ed-text) !important;
+}
+#preferences toolbar,
+#preferences .navigation {
+  background-color: var(--ed-surface) !important;
+  border-color: var(--ed-line) !important;
+}
+
+/* ---------- Address Book ---------- */
+#booksPane,
+#cardsPane,
+#detailsPane,
+#addressbookWindow,
+#abResultsTree,
+#books {
+  background-color: var(--ed-bg) !important;
+  color: var(--ed-text) !important;
+  border-color: var(--ed-line) !important;
+}
+#abResultsTree treechildren::-moz-tree-row(hover),
+#abResultsTree treechildren::-moz-tree-row(selected) {
+  background-color: var(--ed-hover) !important;
+}
+
+/* ---------- Calendar and Tasks ---------- */
+#calendarContent,
+#calendar-view,
+#calendarDisplayBox,
+#day-view,
+#week-view,
+#multiweek-view,
+#month-view,
+#task-view,
+#task-tree,
+#calendar-list-tree-widget {
+  background-color: var(--ed-bg) !important;
+  color: var(--ed-text) !important;
+  border-color: var(--ed-line) !important;
+}
+.calendar-event-box,
+.calendar-task-box,
+calendar-event-box,
+calendar-month-day-box {
+  border-radius: 5px !important;
+}
+
+/* ---------- Inputs, menus, popups and dialogs ---------- */
+input,
+textbox,
+menulist,
+select,
+textarea,
+.searchBox,
+.search-bar {
+  border-color: var(--ed-line) !important;
+}
+menupopup,
+panel,
+#appMenu-popup,
+#unified-extensions-panel {
+  --panel-background: var(--ed-surface) !important;
+  --panel-color: var(--ed-text) !important;
+  background: var(--ed-surface) !important;
+  color: var(--ed-text) !important;
+  border-color: var(--ed-line) !important;
+}
+menupopup > menuitem:hover,
+menupopup > menu:hover {
+  background-color: var(--ed-hover) !important;
+}
+:focus-visible {
+  outline-color: var(--ed-accent) !important;
+}
+
+/* ---------- Accent and separators ---------- */
+.unread > .container .name,
+.new-messages > .container .name {
+  color: var(--ed-ink) !important;
+}
+hr,
+separator,
+.splitter {
+  border-color: var(--ed-line) !important;
+}
