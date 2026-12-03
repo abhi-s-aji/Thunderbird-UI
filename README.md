@@ -55,7 +55,9 @@ Common Linux profile locations:
 ~/.thunderbird/
 ```
 
-Open the active profile folder inside the appropriate directory.
+**Note:** Profile locations may vary depending on your installation method and existing Thunderbird configuration. The paths above are common locations, not guaranteed paths. Always use **Help → Troubleshooting Information → Profile Folder → Open Folder** to locate your actual active profile.
+
+Open the active profile folder if you are navigating manually.
 
 ### Step 4 — Download the theme
 
@@ -100,12 +102,9 @@ The customization should now be applied.
 | `userChrome.css` | Thunderbird application interface styling |
 | `userContent.css` | Message content styling |
 
-
 ## License
 
 See the [LICENSE](LICENSE) file.
-
----
 
 ---
 
