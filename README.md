@@ -29,7 +29,6 @@
 A closer look at the Thunderbird UI customization.
 
 ### Inbox Overview
-
 ![Thunderbird UI Inbox Overview](screenshots/inbox-overview.png.png)
 
 ## Installation
