@@ -1,0 +1,259 @@
+/*
+ * Thunderbird UI — Reading Pane add-on
+ * Dedicated styling for the message reader's application chrome and message
+ * document. Imported by userChrome.css and userContent.css.
+ *
+ * This file intentionally does not hide, reorder, or replace native controls.
+ * Thunderbird's internal selectors can change between releases; see README.
+ */
+
+/* ========================================================================== */
+/* Application chrome: right-hand reading pane                                */
+/* ========================================================================== */
+
+/* Keep the reading pane aligned with the existing Editorial Linux palette. */
+#messagepanebox #messageHeader,
+#messagepanebox #expandedHeaderView,
+#messagepanebox #messageHeader .header-row,
+#messagepanebox #messageHeader .message-header-container,
+#messagepanebox #messageHeaderToolbar,
+#messagepanebox #header-view-toolbar,
+#messagepanebox #messagepane {
+  color: var(--ed-text, #d8d4cc) !important;
+  background-color: var(--ed-bg, #171716) !important;
+  border-color: var(--ed-line, #393732) !important;
+}
+
+#messagepanebox #messageHeader,
+#messagepanebox #expandedHeaderView {
+  border-bottom: 1px solid var(--ed-line, #393732) !important;
+  box-shadow: none !important;
+}
+
+/* Header layout and metadata */
+#messagepanebox #messageHeader .header-row,
+#messagepanebox #expandedHeaderView .header-row,
+#messagepanebox #messageHeader .message-header-row {
+  color: var(--ed-text, #d8d4cc) !important;
+  font-family: "Inter", "Cantarell", "Noto Sans", system-ui, sans-serif !important;
+}
+
+#messagepanebox #messageHeader .header-name,
+#messagepanebox #messageHeader .header-label,
+#messagepanebox #expandedHeaderView .header-name,
+#messagepanebox #expandedHeaderView .header-label {
+  color: var(--ed-muted, #a29c91) !important;
+  font-weight: 500 !important;
+}
+
+#messagepanebox #messageHeader .header-value,
+#messagepanebox #messageHeader .header-recipient,
+#messagepanebox #expandedHeaderView .header-value,
+#messagepanebox #expandedHeaderView .header-recipient,
+#messagepanebox #messageHeader .address-pill {
+  color: var(--ed-text, #d8d4cc) !important;
+}
+
+#messagepanebox #messageHeader #subject,
+#messagepanebox #messageHeader .subject,
+#messagepanebox #expandedHeaderView #subject,
+#messagepanebox #expandedHeaderView .subject,
+#messagepanebox #expandedsubjectBox {
+  color: var(--ed-ink, #f2f0eb) !important;
+  font-family: "Inter", "Cantarell", "Noto Sans", system-ui, sans-serif !important;
+  font-size: 1.18em !important;
+  font-weight: 650 !important;
+  letter-spacing: -0.025em !important;
+  line-height: 1.4 !important;
+}
+
+
+/* Improve spacing between sender details and subject */
+#messagepanebox #messageHeader #subject,
+#messagepanebox #expandedsubjectBox {
+  margin-top: 18px !important;
+}
+
+/* Sender avatar / contact image: preserve the actual image, refine its frame. */
+#messagepanebox #messageHeader .contact-photo,
+#messagepanebox #messageHeader .avatar,
+#messagepanebox #expandedHeaderView .contact-photo,
+#messagepanebox #expandedHeaderView .avatar {
+  border: 1px solid var(--ed-line, #393732) !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+}
+
+/* Message actions: consistent, restrained buttons without changing behaviour. */
+#messagepanebox #messageHeader toolbarbutton,
+#messagepanebox #messageHeader button,
+#messagepanebox #messageHeader .button,
+#messagepanebox #messageHeaderToolbar toolbarbutton,
+#messagepanebox #header-view-toolbar toolbarbutton {
+  color: var(--ed-text, #d8d4cc) !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: var(--ed-radius, 7px) !important;
+  box-shadow: none !important;
+  font-family: "Inter", "Cantarell", "Noto Sans", system-ui, sans-serif !important;
+  font-weight: 550 !important;
+}
+
+#messagepanebox #messageHeader toolbarbutton:hover,
+#messagepanebox #messageHeader button:hover,
+#messagepanebox #messageHeader .button:hover,
+#messagepanebox #messageHeaderToolbar toolbarbutton:hover,
+#messagepanebox #header-view-toolbar toolbarbutton:hover {
+  color: var(--ed-ink, #f2f0eb) !important;
+  background: var(--ed-hover, #2a2926) !important;
+  border-color: var(--ed-line, #393732) !important;
+}
+
+#messagepanebox #messageHeader toolbarbutton:active,
+#messagepanebox #messageHeader button:active,
+#messagepanebox #messageHeaderToolbar toolbarbutton:active,
+#messagepanebox #header-view-toolbar toolbarbutton:active {
+  background: var(--ed-selected, #34312c) !important;
+}
+
+/* The message document itself remains scrollable and uses the pane surface. */
+#messagepanebox #messagepane {
+  background: var(--ed-bg, #171716) !important;
+  border: 0 !important;
+}
+
+/* ========================================================================== */
+/* Message document: body, typography, links, images, tables and footer        */
+/* ========================================================================== */
+
+@-moz-document url-prefix("imap-message://"),
+               url-prefix("mailbox://"),
+               url-prefix("news://") {
+  :root {
+    color-scheme: light dark;
+    --rp-bg: #ffffff;
+    --rp-text: #292824;
+    --rp-muted: #77736c;
+    --rp-line: #e5e2dc;
+    --rp-link: #b94b20;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --rp-bg: #171716;
+      --rp-text: #d8d4cc;
+      --rp-muted: #a29c91;
+      --rp-line: #393732;
+      --rp-link: #ff956f;
+    }
+  }
+
+  html,
+  body {
+    color: var(--rp-text) !important;
+    background-color: var(--rp-bg) !important;
+    font-family: "Inter", "Cantarell", "Noto Sans", system-ui, sans-serif !important;
+    font-size: 14px !important;
+    line-height: 1.65 !important;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0 !important;
+    padding: 20px 24px !important;
+    overflow-wrap: anywhere;
+  }
+
+  p,
+  li,
+  td,
+  th,
+  div {
+    line-height: 1.65;
+  }
+
+  p {
+    margin-block: 0 1em;
+  }
+
+  a:link,
+  a:visited {
+    color: var(--rp-link) !important;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+  }
+
+  a:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  /* Keep sender-provided logos, inline photos and attachments within the pane. */
+  img {
+    max-width: 100% !important;
+    height: auto;
+  }
+
+  /* Do not force backgrounds or dimensions on email layout tables. */
+  table {
+    max-width: 100%;
+  }
+
+  blockquote {
+    border-inline-start: 3px solid var(--rp-line) !important;
+    margin-inline: 0 0.5em !important;
+    padding-inline: 1em !important;
+    color: var(--rp-muted) !important;
+  }
+
+  pre,
+  code,
+  tt {
+    font-family: "JetBrains Mono", "Cascadia Code", monospace !important;
+    overflow-wrap: anywhere;
+  }
+
+  hr {
+    border: 0 !important;
+    border-top: 1px solid var(--rp-line) !important;
+  }
+
+  /* Common signature/footer separators; content itself is left untouched. */
+  .moz-signature,
+  .moz-email-headers-table,
+  .gmail_signature,
+  [class*="signature"] {
+    color: var(--rp-muted);
+  }
+}
+
+/* Plain-text email readability fix */
+@-moz-document url-prefix("imap-message://"),
+               url-prefix("mailbox://"),
+               url-prefix("news://") {
+  body.moz-text-plain pre {
+    font-family: "Inter", "Cantarell", "Noto Sans", sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 400 !important;
+    line-height: 1.75 !important;
+    letter-spacing: normal !important;
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere !important;
+  }
+}
+
+
+/* Unified flat reading pane — application chrome only */
+#messagepanebox {
+  background: var(--ed-bg, #171716) !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+#messagepanebox #messageHeader,
+#messagepanebox #expandedHeaderView,
+#messagepanebox #messagepane {
+  background: var(--ed-bg, #171716) !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+

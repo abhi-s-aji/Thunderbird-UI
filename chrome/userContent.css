@@ -1,3 +1,5 @@
+@import url("reading-pane.css");
+
 /*
  * Editorial Linux — message-content stylesheet.
  * Keep message HTML readable and respect the sender's intended layout.
@@ -10,3 +12,30 @@
     font-family: "Inter", "Cantarell", "Noto Sans", system-ui, sans-serif;
   }
 }
+
+/* Plain-text message readability — Thunderbird */
+.moz-text-plain,
+.moz-text-plain pre,
+.moz-text-flowed,
+.moz-text-flowed pre {
+    font-family: "Inter", "Cantarell", "Noto Sans", sans-serif !important;
+    font-size: 16px !important;
+    font-weight: 400 !important;
+    line-height: 1.75 !important;
+    letter-spacing: normal !important;
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere !important;
+}
+
+
+/* Match plain-text email background to the main dark interface */
+@-moz-document url-prefix("imap-message://"),
+               url-prefix("mailbox://"),
+               url-prefix("news://") {
+  body.moz-text-plain,
+  body.moz-text-flowed {
+    background-color: #171716 !important;
+    color: #d8d4cc !important;
+  }
+}
+
