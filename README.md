@@ -10,6 +10,11 @@
 
 ---
 
+
+# Thunderbird UI
+
+**Thunderbird UI** is a clean and minimal UI customization for Mozilla Thunderbird on Linux. It brings a refined look to your email experience with improved layouts, better readability, and carefully tuned spacing while preserving Thunderbird’s native functionality.
+
 ## Features
 
 - Clean and minimal interface
@@ -17,6 +22,15 @@
 - Refined account and folder sidebar
 - Subtle spacing and separators
 - Preserves native Thunderbird functionality
+
+
+## Preview
+
+A closer look at the Thunderbird UI customization.
+
+### Inbox Overview
+
+![Thunderbird UI Inbox Overview](screenshots/inbox-overview.png)
 
 ## Installation
 
@@ -92,7 +106,7 @@ The customization should now be applied.
 
 - Designed for Linux.
 - Tested with Thunderbird Flatpak on Fedora Linux.
-- Compatibility with other Linux distributions and installation methods has not been fully tested.
+- Compatibility with other Linux distributions(other than Fedora) and installation methods has not been fully tested.
 - Thunderbird updates may affect custom CSS styling.
 
 ## Files
